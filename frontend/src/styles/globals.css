@@ -46,6 +46,19 @@
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-gray-400 dark:bg-gray-600;
   }
+
+  /* Dropdown options styling for Light/Dark Mode */
+  option {
+    @apply bg-white dark:bg-surface-900 text-gray-900 dark:text-gray-100;
+  }
+
+  /* Prevent browser autofill from covering icons or overriding dark mode */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: inherit;
+    transition: background-color 5000s ease-in-out 0s;
+  }
 }
 
 /* ===== GLASSMORPHISM COMPONENTS ===== */

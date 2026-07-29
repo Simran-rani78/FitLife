@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { HiOutlineCalendar, HiOutlineTrendingUp } from 'react-icons/hi';
+import { HiOutlineCalendar, HiOutlineTrendingUp, HiOutlinePrinter } from 'react-icons/hi';
 import { useAuth } from '../context/AuthContext';
 import { useNotification } from '../context/NotificationContext';
 import api from '../services/api';
@@ -63,26 +64,12 @@ const Dashboard = () => {
     bmi: latestProgress.bmi
   };
 
-  // Generate demo data if no real data exists
-  const demoNutritionChart = nutritionChart.length > 0 ? nutritionChart : [
-    { _id: 'Mon', totalCalories: 1850, totalProtein: 120 },
-    { _id: 'Tue', totalCalories: 2100, totalProtein: 145 },
-    { _id: 'Wed', totalCalories: 1950, totalProtein: 130 },
-    { _id: 'Thu', totalCalories: 2200, totalProtein: 155 },
-    { _id: 'Fri', totalCalories: 1800, totalProtein: 110 },
-    { _id: 'Sat', totalCalories: 2400, totalProtein: 160 },
-    { _id: 'Sun', totalCalories: 2000, totalProtein: 140 },
-  ];
-
-  const demoWorkoutChart = workoutChart.length > 0 ? workoutChart : [
-    { _id: 'Mon', workoutCount: 2, totalDuration: 45 },
-    { _id: 'Tue', workoutCount: 1, totalDuration: 30 },
-    { _id: 'Wed', workoutCount: 3, totalDuration: 60 },
-    { _id: 'Thu', workoutCount: 0, totalDuration: 0 },
-    { _id: 'Fri', workoutCount: 2, totalDuration: 50 },
-    { _id: 'Sat', workoutCount: 1, totalDuration: 40 },
-    { _id: 'Sun', workoutCount: 2, totalDuration: 35 },
-  ];
+  const handleExportReport = () => {
+    notify.success('Preparing Weekly Health & Progress Report for print/export...');
+    setTimeout(() => {
+      window.print();
+    }, 600);
+  };
 
   if (loading) {
     return (
@@ -119,9 +106,19 @@ const Dashboard = () => {
                 {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
               </p>
             </div>
-            <div className="flex items-center gap-2 text-sm text-accent-600 dark:text-accent-400 bg-accent-50 dark:bg-accent-500/10 px-4 py-2 rounded-xl">
-              <HiOutlineTrendingUp className="w-4 h-4" />
-              <span>Keep going — you're on track!</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2 text-xs font-semibold text-accent-600 dark:text-accent-400 bg-accent-50 dark:bg-accent-500/10 px-3.5 py-2 rounded-xl">
+                <HiOutlineTrendingUp className="w-4 h-4" />
+                <span>Keep going — you're on track!</span>
+              </div>
+              <button
+                onClick={handleExportReport}
+                className="btn-secondary !py-2 !px-3.5 text-xs font-medium inline-flex items-center gap-1.5 shadow-sm"
+                title="Export or print Weekly Health Summary"
+              >
+                <HiOutlinePrinter className="w-4 h-4 text-primary-500" />
+                <span>Export Report</span>
+              </button>
             </div>
           </div>
         </motion.div>
@@ -133,25 +130,55 @@ const Dashboard = () => {
 
         {/* Charts */}
         <div className="grid lg:grid-cols-2 gap-6 mb-8">
-          <ChartWidget
-            title="Calories This Week"
-            data={demoNutritionChart}
-            type="area"
-            dataKeys={[
-              { key: 'totalCalories', label: 'Calories' },
-            ]}
-            height={280}
-          />
-          <ChartWidget
-            title="Workouts This Week"
-            data={demoWorkoutChart}
-            type="bar"
-            dataKeys={[
-              { key: 'workoutCount', label: 'Workouts' },
-              { key: 'totalDuration', label: 'Duration (min)' }
-            ]}
-            height={280}
-          />
+          {nutritionChart.length > 0 ? (
+            <ChartWidget
+              title="Calories This Week"
+              data={nutritionChart}
+              type="area"
+              dataKeys={[
+                { key: 'totalCalories', label: 'Calories' },
+              ]}
+              height={280}
+            />
+          ) : (
+            <div className="glass-card flex flex-col items-center justify-center text-center p-8 min-h-[340px]">
+              <div className="w-14 h-14 rounded-2xl bg-primary-500/10 dark:bg-primary-500/20 flex items-center justify-center mb-4 text-primary-500">
+                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">No Nutrition Logged Yet</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400 max-w-sm mb-6">
+                Start logging your daily meals to unlock interactive weekly calorie and macronutrient graphs.
+              </p>
+              <Link to="/nutrition" className="btn-primary !py-2.5 !px-5 text-sm">
+                Log Your First Meal
+              </Link>
+            </div>
+          )}
+          {workoutChart.length > 0 ? (
+            <ChartWidget
+              title="Workouts This Week"
+              data={workoutChart}
+              type="bar"
+              dataKeys={[
+                { key: 'workoutCount', label: 'Workouts' },
+                { key: 'totalDuration', label: 'Duration (min)' }
+              ]}
+              height={280}
+            />
+          ) : (
+            <div className="glass-card flex flex-col items-center justify-center text-center p-8 min-h-[340px]">
+              <div className="w-14 h-14 rounded-2xl bg-accent-500/10 dark:bg-accent-500/20 flex items-center justify-center mb-4 text-accent-500">
+                <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">No Workouts Logged Yet</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400 max-w-sm mb-6">
+                Track your exercises and sets to see your training frequency and volume visualized here.
+              </p>
+              <Link to="/workout" className="btn-accent !py-2.5 !px-5 text-sm">
+                Log Your First Workout
+              </Link>
+            </div>
+          )}
         </div>
 
         {/* Daily Goal Progress */}

@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiOutlineMenu, HiOutlineX, HiOutlineSun, HiOutlineMoon, HiOutlineLogout, HiOutlineUser } from 'react-icons/hi';
+import { HiOutlineMenu, HiOutlineX, HiOutlineSun, HiOutlineMoon, HiOutlineLogout, HiOutlineUser, HiOutlineSparkles } from 'react-icons/hi';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
+import AICoachModal from './AICoachModal';
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [showAICoach, setShowAICoach] = useState(false);
   const { darkMode, toggleTheme } = useTheme();
   const { user, logout } = useAuth();
   const location = useLocation();
@@ -100,6 +102,16 @@ const Navbar = () => {
 
             {user ? (
               <>
+                {/* AI Coach Button */}
+                <button
+                  onClick={() => setShowAICoach(true)}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-primary-500/10 to-accent-500/10 hover:from-primary-500/20 hover:to-accent-500/20 border border-primary-500/30 text-primary-600 dark:text-primary-400 text-xs font-semibold transition-all shadow-sm"
+                  title="Launch Smart AI Fitness & Nutrition Coach"
+                >
+                  <HiOutlineSparkles className="w-4 h-4 text-primary-500 animate-pulse" />
+                  <span className="hidden sm:inline">AI Coach</span>
+                </button>
+
                 {/* Profile Link */}
                 <Link
                   to="/profile"
@@ -167,6 +179,15 @@ const Navbar = () => {
               ))}
               {user ? (
                 <>
+                  <button
+                    onClick={() => {
+                      setMobileOpen(false);
+                      setShowAICoach(true);
+                    }}
+                    className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm font-semibold text-primary-600 dark:text-primary-400 bg-primary-500/10"
+                  >
+                    <HiOutlineSparkles className="w-5 h-5" /> ✨ AI Smart Coach
+                  </button>
                   <Link to="/profile" className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400">
                     <HiOutlineUser className="w-5 h-5" /> Profile
                   </Link>
@@ -188,6 +209,9 @@ const Navbar = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* AI Coach Modal */}
+      <AICoachModal isOpen={showAICoach} onClose={() => setShowAICoach(false)} />
     </motion.nav>
   );
 };

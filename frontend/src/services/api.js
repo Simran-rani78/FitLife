@@ -27,6 +27,7 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       localStorage.removeItem('fitlife-token');
       if (window.location.pathname !== '/auth/login' && window.location.pathname !== '/') {
+        sessionStorage.setItem('fitlife-session-expired', 'true');
         window.location.href = '/auth/login';
       }
     }

@@ -45,7 +45,8 @@ const Register = () => {
       notify.success('Welcome to FitLife! 🎉');
       navigate('/dashboard');
     } catch (err) {
-      notify.error(err.response?.data?.message || 'Registration failed');
+      const msg = err.response?.data?.message || (err.message === 'Network Error' ? 'Cannot connect to server. Please check if backend is running.' : 'Registration failed');
+      notify.error(msg);
     } finally {
       setLoading(false);
     }
@@ -83,7 +84,7 @@ const Register = () => {
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Full Name</label>
               <div className="relative">
-                <HiOutlineUser className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <HiOutlineUser className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-300 z-10 pointer-events-none" />
                 <input type="text" name="name" value={formData.name} onChange={handleChange} className="glass-input w-full !pl-11" />
               </div>
             </div>
@@ -91,7 +92,7 @@ const Register = () => {
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Email</label>
               <div className="relative">
-                <HiOutlineMail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <HiOutlineMail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-300 z-10 pointer-events-none" />
                 <input type="email" name="email" value={formData.email} onChange={handleChange} className="glass-input w-full !pl-11" autoComplete="email" />
               </div>
             </div>
@@ -100,7 +101,7 @@ const Register = () => {
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Password</label>
                 <div className="relative">
-                  <HiOutlineLockClosed className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <HiOutlineLockClosed className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-300 z-10 pointer-events-none" />
                   <input type={showPassword ? 'text' : 'password'} name="password" value={formData.password} onChange={handleChange} className="glass-input w-full !pl-11" autoComplete="new-password" />
                 </div>
               </div>

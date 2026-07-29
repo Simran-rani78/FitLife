@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { HiOutlineMail, HiOutlineLockClosed, HiOutlineEye, HiOutlineEyeOff } from 'react-icons/hi';
@@ -12,6 +12,13 @@ const Login = () => {
   const { login } = useAuth();
   const notify = useNotification();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (sessionStorage.getItem('fitlife-session-expired')) {
+      sessionStorage.removeItem('fitlife-session-expired');
+      notify.error('Your session has expired. Please log in again.');
+    }
+  }, []);
 
   const handleChange = (e) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -28,7 +35,8 @@ const Login = () => {
       notify.success('Welcome back! 💪');
       navigate('/dashboard');
     } catch (err) {
-      notify.error(err.response?.data?.message || 'Login failed');
+      const msg = err.response?.data?.message || (err.message === 'Network Error' ? 'Cannot connect to server. Please check if backend is running.' : 'Login failed');
+      notify.error(msg);
     } finally {
       setLoading(false);
     }
@@ -69,7 +77,7 @@ const Login = () => {
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Email</label>
               <div className="relative">
-                <HiOutlineMail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <HiOutlineMail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-300 z-10 pointer-events-none" />
                 <input
                   type="email"
                   name="email"
@@ -84,7 +92,7 @@ const Login = () => {
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Password</label>
               <div className="relative">
-                <HiOutlineLockClosed className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <HiOutlineLockClosed className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 dark:text-gray-300 z-10 pointer-events-none" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   name="password"

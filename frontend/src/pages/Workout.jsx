@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiOutlineSearch, HiOutlinePlus } from 'react-icons/hi';
+import { HiOutlinePlus } from 'react-icons/hi';
 import api from '../services/api';
 import { useNotification } from '../context/NotificationContext';
 import WorkoutCard from '../components/WorkoutCard';
@@ -18,11 +18,12 @@ const Workout = () => {
   const [selectedDifficulty, setSelectedDifficulty] = useState('');
   const [logModalExercise, setLogModalExercise] = useState(null);
   const [logForm, setLogForm] = useState({ sets: 3, reps: 12, duration: 30 });
+  const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
 
   useEffect(() => {
-    fetchTodayLogs();
+    fetchLogs(selectedDate);
     searchExercises();
-  }, []);
+  }, [selectedDate]);
 
   const searchExercises = async (muscle, difficulty) => {
     setLoading(true);
@@ -39,10 +40,9 @@ const Workout = () => {
     }
   };
 
-  const fetchTodayLogs = async () => {
+  const fetchLogs = async (date) => {
     try {
-      const today = new Date().toISOString().split('T')[0];
-      const res = await api.get(`/workouts/logs?date=${today}`);
+      const res = await api.get(`/workouts/logs?date=${date}`);
       setLogs(res.data.data || []);
     } catch (err) {
       console.error('Fetch logs error:', err);
@@ -68,21 +68,23 @@ const Workout = () => {
         instructions: logModalExercise.instructions,
         sets: logForm.sets,
         reps: logForm.reps,
-        duration: logForm.duration
+        duration: logForm.duration,
+        date: selectedDate
       });
       notify.success(`Logged ${logModalExercise.name} 💪`);
       setLogModalExercise(null);
-      fetchTodayLogs();
+      fetchLogs(selectedDate);
     } catch (err) {
       notify.error('Failed to log workout');
     }
   };
 
   const handleDeleteLog = async (id) => {
+    if (!window.confirm('Delete this workout entry?')) return;
     try {
       await api.delete(`/workouts/log/${id}`);
       notify.success('Workout log removed');
-      fetchTodayLogs();
+      fetchLogs(selectedDate);
     } catch (err) {
       notify.error('Failed to delete');
     }
@@ -102,11 +104,22 @@ const Workout = () => {
     <div className="min-h-screen pt-24 pb-12 bg-gray-50 dark:bg-surface-950">
       <div className="container-custom">
         {/* Header */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-          <h1 className="text-2xl sm:text-3xl font-display font-bold text-gray-900 dark:text-white">
-            Workout <span className="gradient-text">Center</span>
-          </h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-1">Browse exercises, log workouts, and track training</p>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-display font-bold text-gray-900 dark:text-white">
+              Workout <span className="gradient-text">Center</span>
+            </h1>
+            <p className="text-gray-500 dark:text-gray-400 mt-1">Browse exercises, log workouts, and track training</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <label className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Date:</label>
+            <input
+              type="date"
+              value={selectedDate}
+              onChange={(e) => setSelectedDate(e.target.value)}
+              className="glass-input !py-1.5 !px-3 text-sm font-medium"
+            />
+          </div>
         </motion.div>
 
         {/* Filters */}

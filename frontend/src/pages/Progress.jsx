@@ -49,12 +49,6 @@ const Progress = () => {
     weight: e.weight, bmi: e.bmi
   }));
 
-  const demo = chartData.length > 0 ? chartData : [
-    { _id: 'Jan 1', weight: 80, bmi: 26.1 }, { _id: 'Jan 8', weight: 79.5, bmi: 25.9 },
-    { _id: 'Jan 15', weight: 79, bmi: 25.7 }, { _id: 'Jan 22', weight: 78.2, bmi: 25.5 },
-    { _id: 'Jan 29', weight: 77.8, bmi: 25.3 }, { _id: 'Feb 5', weight: 77, bmi: 25.1 },
-  ];
-
   return (
     <div className="min-h-screen pt-24 pb-12 bg-gray-50 dark:bg-surface-950">
       <div className="container-custom">
@@ -98,8 +92,38 @@ const Progress = () => {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-6 mb-8">
-          <ChartWidget title="Weight Trend" data={demo} type="line" dataKeys={[{ key: 'weight', label: 'Weight (kg)' }]} height={300} />
-          <ChartWidget title="BMI History" data={demo} type="bar" dataKeys={[{ key: 'bmi', label: 'BMI' }]} height={300} />
+          {chartData.length > 0 ? (
+            <ChartWidget title="Weight Trend" data={chartData} type="line" dataKeys={[{ key: 'weight', label: 'Weight (kg)' }]} height={300} />
+          ) : (
+            <div className="glass-card flex flex-col items-center justify-center text-center p-8 min-h-[340px]">
+              <div className="w-14 h-14 rounded-2xl bg-primary-500/10 dark:bg-primary-500/20 flex items-center justify-center mb-4 text-primary-500">
+                <HiOutlineTrendingUp className="w-8 h-8" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">No Weight Logged Yet</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400 max-w-sm mb-6">
+                Record your body weight over time to see your transformation visualised here.
+              </p>
+              <button onClick={() => setShowForm(true)} className="btn-primary !py-2.5 !px-5 text-sm">
+                + Log Progress
+              </button>
+            </div>
+          )}
+          {chartData.length > 0 ? (
+            <ChartWidget title="BMI History" data={chartData} type="bar" dataKeys={[{ key: 'bmi', label: 'BMI' }]} height={300} />
+          ) : (
+            <div className="glass-card flex flex-col items-center justify-center text-center p-8 min-h-[340px]">
+              <div className="w-14 h-14 rounded-2xl bg-accent-500/10 dark:bg-accent-500/20 flex items-center justify-center mb-4 text-accent-500">
+                <HiOutlineTrendingDown className="w-8 h-8" />
+              </div>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">No BMI History Yet</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400 max-w-sm mb-6">
+                We'll automatically calculate your Body Mass Index whenever you add a weight entry.
+              </p>
+              <button onClick={() => setShowForm(true)} className="btn-accent !py-2.5 !px-5 text-sm">
+                + Log Progress
+              </button>
+            </div>
+          )}
         </div>
 
         {entries.length > 0 && (

@@ -37,22 +37,21 @@ app.use(helmet({
     }
   }
 }));
-app.use(cors({
-  origin: (origin, callback) => {
-    const allowedOrigins = [
-      'http://localhost:5173',
-      'https://fitness-tracker-sigma-weld.vercel.app',
-      process.env.CLIENT_URL
-    ].filter(Boolean);
+const corsOptions = {
+  origin: [
+    'http://localhost:5173',
+    'http://13.200.119.121:3000',
+    'http://13.200.119.121:3000',
+    'https://fitness-tracker-sigma-weld.vercel.app',
+    process.env.CLIENT_URL
+  ].filter(Boolean),
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+};
 
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
-  credentials: true
-}));
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(limiter);
