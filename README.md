@@ -97,8 +97,8 @@ FitLife/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/prajjwalrai/Fitness-tracker.git
-cd Fitness-tracker
+git clone https://github.com/Simran-rani78/FitLife.git
+cd FitLife
 ```
 
 ### 2. Backend Setup
