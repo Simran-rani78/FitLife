@@ -8,7 +8,6 @@ const api = axios.create({
   timeout: 15000
 });
 
-// Request interceptor — attach token
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('fitlife-token');
@@ -20,7 +19,6 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response interceptor — handle errors
 api.interceptors.response.use(
   (response) => response,
   (error) => {

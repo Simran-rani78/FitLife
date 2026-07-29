@@ -88,7 +88,6 @@ const Nutrition = () => {
     }
   };
 
-  // Debounced search
   useEffect(() => {
     const timer = setTimeout(() => {
       if (searchQuery.length >= 2) {

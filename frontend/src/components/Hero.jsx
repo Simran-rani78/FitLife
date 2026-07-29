@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { HiOutlineArrowRight, HiOutlineChevronDown } from 'react-icons/hi';
 
-// Curated high-quality fitness images from Unsplash
 const heroImages = [
   'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80',
   'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1920&q=80',
@@ -40,7 +39,6 @@ const stats = [
 const Hero = () => {
   const [currentImage, setCurrentImage] = useState(0);
 
-  // Auto-rotate hero images
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImage((prev) => (prev + 1) % heroImages.length);
@@ -202,7 +200,6 @@ const Hero = () => {
   );
 };
 
-// Features section with fitness images
 export const FeaturesSection = () => (
   <section id="features" className="section-padding bg-gray-50 dark:bg-surface-900">
     <div className="container-custom">
@@ -261,7 +258,6 @@ export const FeaturesSection = () => (
   </section>
 );
 
-// Showcase gallery section with more fitness images
 export const ShowcaseSection = () => {
   const galleryImages = [
     { url: 'https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=600&q=80', alt: 'Weight training session' },

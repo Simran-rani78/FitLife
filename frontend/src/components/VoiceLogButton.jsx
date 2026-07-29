@@ -13,7 +13,6 @@ const VoiceLogButton = ({ onResult }) => {
     }
   };
 
-  // Pass parsed food to parent when ready
   if (parsedFood && onResult) {
     onResult(parsedFood);
   }

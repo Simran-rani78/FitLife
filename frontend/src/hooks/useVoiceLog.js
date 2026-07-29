@@ -54,14 +54,9 @@ const useVoiceLog = () => {
   return { isListening, transcript, parsedFood, supported, startListening, stopListening };
 };
 
-// Simple NLP parser: "log 200g chicken breast" → { quantity: "200g", food: "chicken breast" }
 const parseVoiceInput = (text) => {
   const lower = text.toLowerCase().trim();
-  
-  // Remove "log", "add", "track" prefixes
   const cleaned = lower.replace(/^(log|add|track|record|save)\s+/i, '');
-  
-  // Try to extract quantity (e.g., "200g", "2 cups", "1 serving")
   const quantityMatch = cleaned.match(/^(\d+\.?\d*\s*(?:g|kg|oz|ml|l|cups?|servings?|pieces?|slices?|tbsp|tsp)?)\s+/i);
   
   if (quantityMatch) {

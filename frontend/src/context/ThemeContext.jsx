@@ -30,7 +30,6 @@ export const ThemeProvider = ({ children }) => {
     localStorage.setItem('fitlife-theme', darkMode ? 'dark' : 'light');
   }, [darkMode]);
 
-  // Listen for system preference changes
   React.useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
     const handler = (e) => {

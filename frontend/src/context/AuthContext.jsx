@@ -14,7 +14,6 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = React.useState(() => localStorage.getItem('fitlife-token'));
   const [loading, setLoading] = React.useState(true);
 
-  // Load user from token on mount
   React.useEffect(() => {
     const loadUser = async () => {
       if (token) {
